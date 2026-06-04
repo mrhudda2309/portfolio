@@ -65,6 +65,18 @@
             font-size: 2.8rem;
             margin-bottom: 10px;
         }
+        
+        /* Profile Photo Styling */
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--react-accent);
+            margin: 10px auto 20px auto;
+            display: block;
+            background-color: var(--white); /* Fallback background */
+        }
 
         header h2 {
             font-size: 1.5rem;
@@ -310,6 +322,10 @@
     <header>
         <div class="container">
             <h1>Sahil Hudda</h1>
+            
+            <!-- Added Profile Photo Here -->
+            <img src="profile.png" alt="Sahil Hudda" class="profile-photo">
+            
             <h2><span class="typing-text"></span><span class="cursor"></span></h2>
             <div class="contact-info">
                 <span>📍 Ahmedabad, Gujarat</span>
