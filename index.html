@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahil Hudda | Portfolio</title>
     <style>
-        /* CSS Variables for consistent theming */
         :root {
             --ms-blue: #0078D4;
             --ms-blue-hover: #005a9e;
@@ -17,42 +16,13 @@
             --white: #ffffff;
             --border-color: #e1e4e8;
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        a { color: var(--ms-blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 
-        /* Basic Reset & Typography */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        a {
-            color: var(--ms-blue);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* Layout Container */
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header / Hero Section */
         header {
             background-color: var(--react-cyan);
             color: var(--white);
@@ -60,510 +30,292 @@
             text-align: center;
             border-bottom: 5px solid var(--react-accent);
         }
-
-        header h1 {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-        }
-        
-        /* Profile Photo Styling */
+        header h1 { font-size: 2.8rem; margin-bottom: 10px; }
         .profile-photo {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--react-accent);
-            margin: 10px auto 20px auto;
-            display: block;
-            background-color: var(--white); /* Fallback background */
+            width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--react-accent); margin: 10px auto 20px auto;
+            display: block; background-color: var(--white);
         }
-
         header h2 {
             font-size: 1.5rem;
             color: var(--react-accent);
             font-weight: 400;
             margin-bottom: 20px;
-            height: 35px;
+            letter-spacing: 0.5px;
         }
-
-        /* Typing cursor */
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            height: 1.2em;
-            background-color: var(--react-accent);
-            vertical-align: middle;
-            animation: blink 0.75s step-end infinite;
-            margin-left: 2px;
-        }
-
-        @keyframes blink {
-            from, to { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
         .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            font-size: 0.95rem;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
+            display: flex; justify-content: center; gap: 20px;
+            font-size: 0.95rem; flex-wrap: wrap; margin-bottom: 25px;
         }
-
-        .contact-info span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Buttons & Action Container */
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px; /* Creates equal spacing between buttons */
-            flex-wrap: wrap; /* Allows buttons to stack nicely on mobile */
-        }
-
+        .contact-info span { display: flex; align-items: center; gap: 5px; }
+        .action-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--ms-blue);
-            color: var(--white);
-            padding: 10px 24px;
-            border-radius: 4px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-            border: 2px solid var(--ms-blue);
-            cursor: pointer;
-            font-size: 1rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            background-color: var(--ms-blue); color: var(--white);
+            padding: 10px 24px; border-radius: 4px; font-weight: 600;
+            text-decoration: none; transition: all 0.2s;
+            border: 2px solid var(--ms-blue); cursor: pointer; font-size: 1rem;
         }
+        .btn:hover { background-color: var(--ms-blue-hover); border-color: var(--ms-blue-hover); text-decoration: none; color: var(--white); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--white); color: var(--white); }
+        .btn-outline:hover { background-color: var(--white); color: var(--react-cyan); }
 
-        .btn:hover {
-            background-color: var(--ms-blue-hover);
-            border-color: var(--ms-blue-hover);
-            text-decoration: none;
-            color: var(--white);
-        }
+        section { background: var(--white); margin: 40px 0; padding: 35px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        section h3 { color: var(--ms-blue); font-size: 1.6rem; margin-bottom: 20px; border-bottom: 2px solid var(--bg-light); padding-bottom: 10px; }
 
-        /* Outline Button Style */
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--white);
-            color: var(--white);
-        }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .skill-category h4 { font-size: 1.1rem; margin-bottom: 10px; color: var(--react-cyan); font-weight: 700; }
+        .skill-category ul { list-style-type: none; }
+        .skill-category li { background: var(--bg-light); display: inline-block; padding: 6px 12px; margin: 0 5px 8px 0; border-radius: 4px; font-size: 0.9rem; border: 1px solid var(--border-color); }
 
-        .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--react-cyan);
-        }
+        .item { margin-bottom: 30px; }
+        .item:last-child { margin-bottom: 0; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; flex-wrap: wrap; }
+        .item-title { font-weight: 700; font-size: 1.2rem; }
+        .item-subtitle { color: var(--text-muted); font-style: italic; font-size: 1rem; }
+        .item-tech { font-size: 0.95rem; color: var(--ms-blue); font-weight: 600; margin-bottom: 10px; margin-top: 14px; }
+        .transition-note { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; font-style: italic; }
+        .item ul { margin-left: 20px; color: var(--text-muted); }
+        .item ul li { margin-bottom: 6px; font-size: 0.97rem; }
+        .item p { color: var(--text-muted); font-size: 0.97rem; }
 
-        /* Main Content Sections */
-        section {
-            background: var(--white);
-            margin: 40px 0;
-            padding: 35px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
+        /* Badge tags for projects */
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px 0; }
+        .tech-tag { background: #e8f4fd; color: var(--ms-blue); padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; border: 1px solid #c5dff5; }
 
-        section h3 {
-            color: var(--ms-blue);
-            font-size: 1.6rem;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--bg-light);
-            padding-bottom: 10px;
-        }
+        .contact-form { display: flex; flex-direction: column; gap: 15px; max-width: 600px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-weight: 600; font-size: 0.95rem; }
+        .form-group input, .form-group textarea { padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 1rem; font-family: inherit; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--ms-blue); box-shadow: 0 0 0 2px rgba(0,120,212,0.2); }
 
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
+        footer { text-align: center; padding: 30px 0; color: var(--text-muted); font-size: 0.9rem; }
 
-        .skill-category h4 {
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            color: var(--react-cyan);
-        }
-
-        .skill-category ul {
-            list-style-type: none;
-        }
-
-        .skill-category li {
-            background: var(--bg-light);
-            display: inline-block;
-            padding: 6px 12px;
-            margin: 0 5px 8px 0;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            border: 1px solid var(--border-color);
-        }
-
-        /* Experience & Projects */
-        .item {
-            margin-bottom: 30px;
-        }
-
-        .item:last-child {
-            margin-bottom: 0;
-        }
-
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-            flex-wrap: wrap;
-        }
-
-        .item-title {
-            font-weight: 600;
-            font-size: 1.35rem;
-        }
-
-        .item-subtitle {
-            color: var(--text-muted);
-            font-style: italic;
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .item-tech {
-            font-size: 1rem;
-            color: var(--ms-blue);
-            font-weight: 600;
-            margin-bottom: 12px;
-            margin-top: 15px;
-        }
-        
-        .transition-note {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            font-style: italic;
-        }
-
-        .item ul {
-            margin-left: 20px;
-            color: var(--text-muted);
-        }
-
-        .item ul li {
-            margin-bottom: 6px;
-        }
-
-        /* Contact Form */
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 600px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .form-group label {
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .form-group input, 
-        .form-group textarea {
-            padding: 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 1rem;
-            font-family: inherit;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .form-group input:focus, 
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--ms-blue);
-            box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px 0;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Responsive Design */
         @media (max-width: 600px) {
-            .item-header {
-                flex-direction: column;
-            }
-            header h1 {
-                font-size: 2.2rem;
-            }
+            .item-header { flex-direction: column; }
+            header h1 { font-size: 2.2rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header>
-        <div class="container">
-            <h1>Sahil Hudda</h1>
+<header>
+    <div class="container">
+        <h1>Sahil Hudda</h1>
+        <img src="profile.png" alt="Sahil Hudda" class="profile-photo">
+        <h2>React Developer &nbsp;|&nbsp; SharePoint Developer</h2>
+        <div class="contact-info">
+            <span>📍 Ahmedabad, Gujarat</span>
+            <span>📱 9173531939</span>
+            <span>✉️ <a href="mailto:huddasahil22@gmail.com" style="color:var(--react-accent);">huddasahil22@gmail.com</a></span>
+            <span>🔗 <a href="https://linkedin.com/in/sahil-hudda-09232023a" target="_blank" style="color:var(--react-accent);">LinkedIn</a></span>
+        </div>
+        <div class="action-buttons">
             
-            <!-- Added Profile Photo Here -->
-            <img src="profile.png" alt="Sahil Hudda" class="profile-photo">
-            
-            <h2><span class="typing-text"></span><span class="cursor"></span></h2>
-            <div class="contact-info">
-                <span>📍 Ahmedabad, Gujarat</span>
-                <span>📱 9173531939</span>
-                <span>✉️ <a href="mailto:huddasahil22@gmail.com" style="color: var(--react-accent);">huddasahil22@gmail.com</a></span>
-                <span>🔗 <a href="https://linkedin.com/in/sahil-hudda-09232023a" target="_blank" style="color: var(--react-accent);">LinkedIn</a></span>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Summary -->
+    <section>
+        <h3>Professional Summary</h3>
+        <p>Associate Software Engineer with 2+ years of experience in the Microsoft 365 ecosystem, specializing in SharePoint Framework (SPFx) development using React.js and TypeScript. Proficient in building reusable web parts, role-based permission modules, and automated business workflows using Power Automate. Experienced in REST API integration and UI development with Fluent UI and Mantine.</p>
+    </section>
+
+    <!-- Skills -->
+    <section>
+        <h3>Technical Skills</h3>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Frontend</h4>
+                <ul>
+                    <li>React.js</li>
+                    <li>TypeScript</li>
+                    <li>JavaScript</li>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                </ul>
             </div>
-            
-            <!-- Buttons are now wrapped in a flexbox container for proper mobile spacing -->
-            <div class="action-buttons">
-                <!-- Ensure %20 is used for spaces in filenames to prevent broken links -->
-                <a href="SahilHudda%20Resume.pdf" download="SahilHudda_Resume.pdf" target="_blank" class="btn">📄 Download Resume</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            <div class="skill-category">
+                <h4>UI Libraries</h4>
+                <ul>
+                    <li>Fluent UI</li>
+                    <li>Mantine</li>
+                    <li>Bootstrap</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h4>Microsoft 365</h4>
+                <ul>
+                    <li>SharePoint Online</li>
+                    <li>SPFx</li>
+                    <li>Power Automate</li>
+                    <li>PowerApps</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h4>API & Tools</h4>
+                <ul>
+                    <li>REST APIs</li>
+                    <li>SQL / MySQL</li>
+                    <li>Git / GitHub</li>
+                    <li>Azure DevOps</li>
+                    <li>VS Code</li>
+                </ul>
             </div>
         </div>
-    </header>
+    </section>
 
-    <div class="container">
-        
-        <!-- About Section -->
-        <section>
-            <h3>Professional Summary</h3>
-            <p>Adaptive Associate Software Engineer with 2 years of experience specializing in the Microsoft 365 ecosystem and SharePoint Framework (SPFx) development. Proficient in building modern, high-performance web parts and automated business workflows using React.js, TypeScript, and Power Automate.</p>
-        </section>
-
-        <!-- Skills Section -->
-        <section>
-            <h3>Technical Skills</h3>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h4>Web Technologies</h4>
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>TypeScript</li>
-                        <li>React.js</li>
-                        <li>Fluent UI</li>
-                        <li>Mantine</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h4>Microsoft 365</h4>
-                    <ul>
-                        <li>SharePoint Online</li>
-                        <li>SPFx</li>
-                        <li>Power Automate</li>
-                        <li>PowerApps</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h4>Database & Backend</h4>
-                    <ul>
-                        <li>SQL</li>
-                        <li>MySQL</li>
-                        <li>REST APIs</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h4>Tools & Version Control</h4>
-                    <ul>
-                        <li>Git</li>
-                        <li>GitHub</li>
-                        <li>Azure DevOps (Repos)</li>
-                        <li>VS Code</li>
-                        <li>WordPress</li>
-                    </ul>
-                </div>
+    <!-- Experience -->
+    <section>
+        <h3>Work Experience</h3>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Cloudbox / LiteCloud Technology</span>
+                <span class="item-subtitle">May 2024 – Present</span>
             </div>
-        </section>
+            <div class="transition-note">* Continuous tenure involving a payroll transition due to a strategic partnership between entities.</div>
 
-        <!-- Experience Section -->
-        <section>
-            <h3>Work Experience</h3>
+            <div class="item-tech">Associate Software Engineer (Cloudbox) — CRM & Timesheet System &nbsp;|&nbsp; Mar 2026 – Present</div>
+            <ul>
+                <li>Maintaining and optimizing the Employee Timesheet & CRM Management System using SPFx.</li>
+                <li>Enhancing existing React.js and Mantine components for improved performance and scalability.</li>
+                <li>Conducting research on Microsoft Power Platform updates to improve automated business workflows.</li>
+            </ul>
 
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title">Cloudbox / LiteCloud Technology</span>
-                    <span class="item-subtitle">May 2024 - Present</span>
-                </div>
-                <div class="transition-note">
-                    * Continuous tenure involving a payroll transition due to a strategic partnership between entities.
-                </div>
-                
-                <div class="item-tech">Associate Software Engineer (Cloudbox) | Mar 2026 - Present</div>
-                <ul>
-                    <li>Maintaining and optimizing the Employee Timesheet & CRM Management System using SPFx.</li>
-                    <li>Enhancing existing React.js and Mantine components for improved performance and scalability.</li>
-                    <li>Conducting research on Microsoft Power Platform updates to improve automated business workflows.</li>
-                </ul>
+            <div class="item-tech">Associate Software Engineer (LiteCloud) — CRM Lead & Engagement Module &nbsp;|&nbsp; Aug 2025 – Feb 2026</div>
+            <ul>
+                <li>Developed core modules for lead and engagement management using SPFx, React.js, and Mantine.</li>
+                <li>Implemented role-based security via permission modules for Employee, Manager, and Admin groups.</li>
+                <li>Automated approval notifications and template generation using Power Automate flows.</li>
+                <li>Performed CRUD operations on SharePoint lists via REST APIs for data management.</li>
+            </ul>
 
-                <div class="item-tech">Associate Software Engineer (LiteCloud) | Aug 2025 - Feb 2026</div>
-                <ul>
-                    <li>Developed core modules for lead and engagement management using SPFx and Mantine.</li>
-                    <li>Implemented role-based security via permission modules for Employee, Manager, and Admin groups.</li>
-                    <li>Automated approval notifications and template generation using Power Automate flows.</li>
-                    <li>Performed CRUD operations on SharePoint lists via REST APIs for data management.</li>
-                </ul>
+            <div class="item-tech">Associate Software Engineer (Cloudbox) — Healthcare Document Management &nbsp;|&nbsp; May 2024 – Jul 2025</div>
+            <ul>
+                <li>Built a secure patient/doctor data management system with integrated document storage using SPFx.</li>
+                <li>Performed CRUD operations on SharePoint lists via REST APIs for real-time data management.</li>
+                <li>Designed reusable SPFx web parts with custom Property Panes for dynamic configuration.</li>
+                <li>Leveraged React.js, TypeScript, and Fluent UI to build interactive UI/UX components.</li>
+            </ul>
+        </div>
+    </section>
 
-                <div class="item-tech">Associate Software Engineer (Cloudbox) | May 2024 - Jul 2025</div>
-                <ul>
-                    <li>Built a secure patient/doctor data management system with integrated document storage.</li>
-                    <li>Performed CRUD operations on SharePoint lists via REST APIs for real-time data management.</li>
-                    <li>Designed reusable SPFx web parts with custom Property Panes for dynamic configuration.</li>
-                    <li>Leveraged React.js, TypeScript, and Fluent UI to build interactive UI/UX components.</li>
-                </ul>
+    <!-- Projects -->
+    <section>
+        <h3>Featured Projects</h3>
+
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">E-Commerce Web Application</span>
             </div>
-        </section>
-
-        <!-- Featured Projects Section -->
-        <section>
-            <h3>Featured Projects</h3>
-
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title" style="font-weight: 600; font-size: 1.25rem;">SharePoint Copilot Agent Integration</span>
-                </div>
-                <div class="item-tech" style="margin-top: 5px;">SharePoint | AI Copilot | Search & Indexing</div>
-                <p>Engineered an intelligent custom Copilot agent integrated directly into SharePoint. Designed the system to allow users to utilize natural language search queries to accurately find and retrieve information across existing SharePoint document lists and document libraries.</p>
+            <div class="tech-tags">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">React Hooks</span>
+                <span class="tech-tag">REST API</span>
+                <span class="tech-tag">Custom Hook</span>
             </div>
+            <p>Personal project built outside of work to explore modern React patterns. Implemented product listing, cart, and checkout modules using functional components, useState, useReducer, and a custom useFetch hook for async API calls with loading and error state handling.</p>
+        </div>
 
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title" style="font-weight: 600; font-size: 1.25rem;">Employee Timesheet & CRM Management System</span>
-                </div>
-                <div class="item-tech" style="margin-top: 5px;">SPFx | React.js | Mantine | Power Automate</div>
-                <p>Architected and scaled a comprehensive internal portal handling lead engagement, time-tracking, and role-based access. Automated complex workflows and approval matrices using Power Automate.</p>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Employee Timesheet & CRM Management System</span>
             </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title" style="font-weight: 600; font-size: 1.25rem;">Healthcare Document Management System</span>
-                </div>
-                <div class="item-tech" style="margin-top: 5px;">SPFx | React.js | TypeScript | Fluent UI</div>
-                <p>Built a secure and interactive data management system for healthcare records. Delivered reusable web parts featuring custom Property Panes, ensuring real-time capabilities via SharePoint REST APIs.</p>
+            <div class="tech-tags">
+                <span class="tech-tag">SPFx</span>
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Mantine</span>
+                <span class="tech-tag">Power Automate</span>
             </div>
-        </section>
+            <p>Enterprise internal portal handling lead engagement, time-tracking, and role-based access. Built reusable SPFx web parts and automated approval workflows using Power Automate flows.</p>
+        </div>
 
-        <!-- Education & Certifications Section -->
-        <section>
-            <h3>Education & Certifications</h3>
-            
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title" style="font-weight: 600; font-size: 1.25rem;">Master of Computer Applications (MCA)</span>
-                    <span class="item-subtitle" style="font-weight: normal;">2022 - 2024</span>
-                </div>
-                <div class="item-tech" style="margin-top: 5px;">L.J. Institute of Computer Application | CGPA: 7.75</div>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Healthcare Document Management System</span>
             </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title" style="font-weight: 600; font-size: 1.25rem;">Bachelor of Computer Applications (BCA)</span>
-                    <span class="item-subtitle" style="font-weight: normal;">2019 - 2022</span>
-                </div>
-                <div class="item-tech" style="margin-top: 5px;">L.J. Institute of Computer Application | CPI: 7.14</div>
+            <div class="tech-tags">
+                <span class="tech-tag">SPFx</span>
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Fluent UI</span>
+                <span class="tech-tag">REST API</span>
             </div>
+            <p>Secure data management system for healthcare records built on SharePoint. Delivered reusable web parts with custom Property Panes and real-time CRUD operations via SharePoint REST APIs.</p>
+        </div>
 
-            <div class="item">
-                <div class="item-header">
-                    <span class="item-title" style="font-weight: 600; font-size: 1.25rem;">AI Tools and ChatGPT Workshop</span>
-                    <span class="item-subtitle" style="font-weight: normal;">May 2026</span>
-                </div>
-                <div class="item-tech" style="margin-top: 5px;">be10x</div>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">SharePoint Copilot Agent Integration</span>
             </div>
-        </section>
+            <div class="tech-tags">
+                <span class="tech-tag">SharePoint</span>
+                <span class="tech-tag">AI Copilot</span>
+                <span class="tech-tag">Search & Indexing</span>
+            </div>
+            <p>Engineered a custom Copilot agent integrated into SharePoint, enabling natural language search across document lists and libraries for improved information retrieval.</p>
+        </div>
+    </section>
 
-        <!-- Contact Section -->
-        <section id="contact">
-            <h3>Get In Touch</h3>
-            <p style="margin-bottom: 20px; color: var(--text-muted);">Interested in working together? Fill out the form below or email me directly at <a href="mailto:huddasahil22@gmail.com">huddasahil22@gmail.com</a>.</p>
-            
-            <form class="contact-form" action="https://formspree.io/f/mdavojea" method="POST">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Your Name">
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" required placeholder="How can I help you?"></textarea>
-                </div>
-                <button type="submit" class="btn" style="width: 150px; margin-top: 10px;">Send Message</button>
-            </form>
-        </section>
+    <!-- Education -->
+    <section>
+        <h3>Education & Certifications</h3>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Master of Computer Applications (MCA)</span>
+                <span class="item-subtitle">2022 – 2024</span>
+            </div>
+            <div class="item-tech" style="margin-top:5px;">L.J. Institute of Computer Application &nbsp;|&nbsp; CGPA: 7.75</div>
+        </div>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Bachelor of Computer Applications (BCA)</span>
+                <span class="item-subtitle">2019 – 2022</span>
+            </div>
+            <div class="item-tech" style="margin-top:5px;">L.J. Institute of Computer Application &nbsp;|&nbsp; CPI: 7.14</div>
+        </div>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">AI Tools and ChatGPT Workshop</span>
+                <span class="item-subtitle">May 2026</span>
+            </div>
+            <div class="item-tech" style="margin-top:5px;">be10x</div>
+        </div>
+    </section>
 
-    </div>
+    <!-- Contact -->
+    <section id="contact">
+        <h3>Get In Touch</h3>
+        <p style="margin-bottom:20px;color:var(--text-muted);">Interested in working together? Fill out the form below or email me directly at <a href="mailto:huddasahil22@gmail.com">huddasahil22@gmail.com</a>.</p>
+        <form class="contact-form" action="https://formspree.io/f/mdavojea" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="How can I help you?"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width:150px;margin-top:10px;">Send Message</button>
+        </form>
+    </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>Made by Sahil Hudda</p>
-    </footer>
+</div>
 
-    <!-- Scripts -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Typing Animation
-            const textElement = document.querySelector('.typing-text');
-            const words = ['SharePoint Developer', 'React Developer'];
-            let wordIndex = 0;
-            let charIndex = 0;
-            let isDeleting = false;
+<footer>
+    <p>Made by Sahil Hudda</p>
+</footer>
 
-            function type() {
-                const currentWord = words[wordIndex];
-                
-                if (isDeleting) {
-                    textElement.textContent = currentWord.substring(0, charIndex - 1);
-                    charIndex--;
-                } else {
-                    textElement.textContent = currentWord.substring(0, charIndex + 1);
-                    charIndex++;
-                }
-
-                // Adjust typing speed based on action
-                let typeSpeed = isDeleting ? 60 : 120;
-
-                // If word is completely typed out
-                if (!isDeleting && charIndex === currentWord.length) {
-                    typeSpeed = 2000; // Pause at the end of the word
-                    isDeleting = true;
-                } 
-                // If word is completely deleted
-                else if (isDeleting && charIndex === 0) {
-                    isDeleting = false;
-                    wordIndex = (wordIndex + 1) % words.length;
-                    typeSpeed = 600; // Pause before typing the next word
-                }
-
-                setTimeout(type, typeSpeed);
-            }
-
-            // Start typing
-            setTimeout(type, 1000);
-        });
-    </script>
 </body>
 </html>
